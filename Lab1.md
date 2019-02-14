@@ -60,7 +60,7 @@ Process finished with exit code 0
 * Input string and length of string:
 
 ```python
-chars = "pwwwkew"
+chars = "pwwkew"
 len_chars = len(chars)
 ```
 
