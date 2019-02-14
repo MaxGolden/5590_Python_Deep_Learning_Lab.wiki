@@ -210,10 +210,10 @@ url = "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_Unite
         except:
             print ("invalid input")
 ```
-* Then finally I print the balance to the user 
+* Then finally I print the balance to the user <br>
 ![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_1.jpg)
 
-* Output of lab 1 - 1
+* Output of lab 1 - 1 <br>
 ![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/Lab1_1_re.jpg)
 
 
@@ -243,7 +243,7 @@ for student in student_list:
 for student in student_dict :
     print (student,":", student_dict[student])
 ```
-* The last thing I did was to print out the dictionary to demonstrate that it worked: 
+* The last thing I did was to print out the dictionary to demonstrate that it worked: <br>
 ![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_2.jpg)
 
 ### Lab1 - 5. Write a python program to create any one of the following management systems. <br>1. Airline Booking Reservation System (e.g. classes Flight, Person, Employee, Passenger etc.)<br>2. Library Management System(eg: Student, Book, Faculty, Department etc.)
@@ -369,7 +369,7 @@ faculty_2 = Faculty(Spanish, "Bob", "Cortez")
 # creates Faculty list
 Staff = [faculty_1, faculty_2]
 ```
-* The result was that the objects were created correctly: 
+* The result was that the objects were created correctly: <br>
 ![4](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_5_1.jpg)
 * Then, I used the classes to check out some books and see the behavior:
 ```python
@@ -387,7 +387,7 @@ Student_1.check_out_book(book_3)
 ```python
 Student_1.return_book(book_2)
 ```
-* After running this code could see that the book was successfully returned 
+* After running this code could see that the book was successfully returned <br>
 ![5](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_5_4.jpg)
 #### Student 1 no longer had book_2 but still had book_3
 
