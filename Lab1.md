@@ -1,7 +1,7 @@
 # Welcome to Josiah Conely & Hongkun Jin LAB1 Wiki page
 
 Hongkun Jin / ClassID: 20 / TeamID: unknown <br>
-Josiah Conely / ClassID:09 / TeamID: unknown 
+Josiah Conely / ClassID: 09 / TeamID: unknown 
 
 ---
 ## Lab1 - The following assignment focus on to make one familiar with python basic topics
@@ -11,7 +11,7 @@ Josiah Conely / ClassID:09 / TeamID: unknown
 * YouTube Link: [LAB3_Video](https://youtu.be/coPLr1GR6iY)
 
 
-## Works done from Hongkun Jin (Lab1 - 3, 4, 6)
+## Section 1. Lab1 - 3, 4, 6 (Hongkun Jin - 14)
 
 ### Lab1 - 3. Consider the following scenario. You have a list of students who are attending class "Python"<br> and another list of students who are attending class "Web Application".
 > Find the list of students who are attending both the classes. <br>
@@ -49,6 +49,9 @@ Students who are not common in both the classes
 
 Process finished with exit code 0
 ```
+* The output screenshot:
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Hongkun_Jin_Lab1/Documentation/lab1_3.png)
+
 
 ### Lab1 - 4. Given a string, find the longest substring without repeating characters along with the length.
 > Input: "pwwkew" <br>
@@ -104,7 +107,7 @@ Output:  wke , 3
 
 Process finished with exit code 0
 ```
-![1](https:.png)
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Hongkun_Jin_Lab1/Documentation/lab1_4.png)
 
 
 ### Lab1 - 6. Program a code which download a web page contains a table using Request library, then parse <br> the page using Beautiful soup library. You should save the information about the `states` and their <br> `capitals` in a file.
@@ -166,13 +169,14 @@ url = "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_Unite
             writer.writerow(row_all)
 ```
 
-* The original Wiki page has the "thead" for showing the title of the table, but the text parsed by BeautifulSoup <br> did not has the "thead" . I will created the table title by myself
+* The original Wiki page has the "thead" for showing the title of the table, but the text parsed by BeautifulSoup <br> did not has the "thead". I created the table title by myself
 
 * The output screenshot:
 
-![1](ht.png)
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Hongkun_Jin_Lab1/Documentation/lab1_6.png)
 
-## Section 2. Josiah Conely (Lab1 - 1, 2, 5)
+
+## Section 2. Lab1 - 1, 2, 5 (Josiah Conely)
 
 ### Lab1 - 1. 
 
