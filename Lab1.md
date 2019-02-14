@@ -169,7 +169,7 @@ url = "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_Unite
             writer.writerow(row_all)
 ```
 
-* The original Wiki page has the "thead" for showing the title of the table, but the text parsed by BeautifulSoup <br> did not has the "thead". I created the table title by myself
+* The original Wiki page has the "thead" for showing the title of the table, but the text parsed by BeautifulSoup did not <br>has the "thead". I created the table title by myself
 
 * The output screenshot:
 
@@ -199,4 +199,4 @@ url = "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_Unite
 
 ### Thank you
 ---
-`Edited by John C Goza (Jack) & Hongkun Jin (Max)`
+`Edited by Josiah Conely & Hongkun Jin (Max)`
