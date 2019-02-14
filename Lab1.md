@@ -112,7 +112,7 @@ Process finished with exit code 0
 ![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Hongkun_Jin_Lab1/Documentation/lab1_4.png)
 
 
-### Lab1 - 6. Program a code which download a web page contains a table using Request library, then parse <br> the page using Beautiful soup library. You should save the information about the `states` and their <br> `capitals` in a file.
+### Lab1 - 6. Program a code which download a web page contains a table using Request library, then parse <br> the page using Beautiful soup library. You should save the information about the `states` and their `capitals` in a file.
 > Sample input: https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States <br>
 > Sample output: Save the table in this link into a file
 
@@ -180,19 +180,218 @@ url = "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_Unite
 
 ## Section 2. Lab1 - 1, 2, 5 (Josiah Conely)
 
-### Lab1 - 1. 
-
-* doc
+### Lab1 - 1. Write a program that computes the net amount of a bank account based a transaction log from console input. The transaction log format is shown as following:<br> Suppose the following input is supplied to the program:<br>
 
 
-### Lab1 - 2. 
+> Deposit 300<br> 
+> Deposit 250 <br> 
+> Withdraw 100 <br> 
+> Deposit 50 <br><br> 
+> Then the output should be <br> 
+> Total amount -$500
+
+* The first thing I did was parse the string into two words 
+```python
+    new_log = input("enter Deposit or Withdraw followed by the amount: ")
+    log_split =  new_log.split(" ")
+```
+
+* Next I execuded deposit or withdraw based on the first index of the new log_split list
+```python
+    if log_split[0].lower()== "deposit":
+        try:
+            current += int(log_split[1])
+        except:
+            print ("invalid input")
+
+    elif log_split[0].lower()== "withdraw":
+        try:
+            current -= int(log_split[1])
+        except:
+            print ("invalid input")
+```
+* Then finally I print the balance to the user 
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_1.jpg)
+
+* Output of lab 1 - 1
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/Lab1_1_re.jpg)
 
 
-* doc
+### Lab1 - 2. Suppose you have a list of tuples as follows:<br>
 
-### Lab1 - 5.
+> [( ‘John’, (‘Physics’, 80)) , (‘ Daniel’, (‘Science’, 90)), (‘John’, (‘Science’, 95)), (‘Mark’,(‘Maths’, 100)), (‘Daniel’, (’History’, 75)), (‘Mark’, (‘Social’, 95))] <br>
 
-* doc
+### Create a dictionary with keys as names and values as list of (subjects, marks) in sorted order.
+> {<br>
+>    John : [(‘Physics’, 80), (‘Science’, 95)]<br>
+>    Daniel : [ (’History’, 75), (‘Science’, 90)]<br>
+>    Mark : [ (‘Maths’, 100), (‘Social’, 95)]<br>
+> }<br>
+
+
+* Approach: If the name of the student was not a key in the dictionary, I created a new student with and empty list. I then appended to that lost the tuple. If the name is already in the list then I simply added the class and grade to that key. 
+```python
+student_dict = {}
+
+for student in student_list:
+    if student[0] not in student_dict:
+        student_dict[student[0]] = list()
+        student_dict[student[0]].append(student[1])
+    else:
+        student_dict[student[0]].append(student[1])
+
+for student in student_dict :
+    print (student,":", student_dict[student])
+```
+* The last thing I did was to print out the dictionary to demonstrate that it worked: 
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_2.jpg)
+
+### Lab1 - 5. Write a python program to create any one of the following management systems. <br>1. Airline Booking Reservation System (e.g. classes Flight, Person, Employee, Passenger etc.)<br>2. Library Management System(eg: Student, Book, Faculty, Department etc.)
+### Prerequisites: 
+> a. Your code should have at least five classes <br>
+> b.Your code should have _init_ constructor in all the classes<br>
+> c. Your code should show inheritance at least once<br>
+> d. Your code should have one super call<br>
+> e. Use of self is required<br>
+> f. Use at least one private data member in your code<br>
+> g. Use multiple Inheritance at least once<br>
+> h. Create instances of all classes and show the relationship between them<br>
+> Comment your code appropriately to point out where all these things are present<br>
+
+* My first task was to create the classes that would be required
+```python
+# Class 1
+class Department(object):
+    def __init__(self, name: str): # INIT Constructor
+        self.name = name
+
+
+# Class 2
+class Book(object):
+    # used for auto creating unique ids when book is created
+    __numBooks =0   # private variable
+
+    def __init__(self, name: str, dep: Department): # INIT Constructor
+        self.name = name
+        self.department = dep
+        self.id = Book.__numBooks + 1
+        Book.__numBooks += 1
+        # keeps track of which student or staff has book checked
+        self.owner = 0
+```
+* Person class and child classes: <br> In the Person class I created the functions that would handle checking a book out and in.
+```python
+# Class 3
+class Person(object):
+    __num_persons = 0
+
+    def __init__(self, first, last): # INIT Constructor
+        self.first_name = first
+        self.last_name = last
+        self.book_list = []
+        self.id = Person.__num_persons + 1
+        Person.__num_persons += 1
+
+    def change_info(self, first, last):
+        self.first_name = first
+        self.last_name = last
+
+    def check_out_book(self, book: Book):
+        if book.owner == 0:
+            self.book_list.append(book)
+            book.owner = self.id
+        else:
+            print("Book already checked out")
+
+    def return_book(self, book: Book):
+        if book in self.book_list:
+            index = self.book_list.index(book)
+            self.book_list.pop(index)
+            book.owner = 0
+
+
+# Class 4
+class Student(Person):
+
+    def __init__(self, first, last): # INIT Constructor
+        super(Student, self).__init__(first, last)  # Inheritance Super call
+
+
+
+# Class 5
+class Faculty(Person):
+
+    def __init__(self, dep: Department, first, last):  # INIT Constructor
+        super(Faculty, self).__init__(first, last)  # Inheritance Super Call
+        self.department = dep
+```
+* This system keeps the books checked out as a element of the person.book_list who has them, and it keeps track in the book the id of the person who has it.<br>In this way, the system can either look through books to see who has them, or look through people to see who has which books. <br>The system prevents a ‘double checkout’ by ascribing the id of the person who has a book to book.owner. The only way to check out a book is that the book.own is 0 
+* This prevents double checkouts:
+
+```python
+    def check_out_book(self, book: Book):
+        if book.owner == 0:
+            self.book_list.append(book)
+            book.owner = self.id
+        else:
+            print("Book already checked out")
+
+    def return_book(self, book: Book):
+        if book in self.book_list:
+            index = self.book_list.index(book)
+            self.book_list.pop(index)
+            book.owner = 0
+```
+* Test Output: <br> Inorder to test, I created multiple instances of the classes that were used for testing
+```python
+# create departments
+English = Department("English")
+Spanish = Department("Spanish")
+
+# create books
+book_1 = Book("1st Grade Spelling", English)
+book_2 = Book("Learn Spanish!", Spanish)
+book_3 = Book("Conversational Spanish", Spanish)
+book_4 = Book("Shakespeare", English)
+# creates library
+library=[book_1,book_2,book_3,book_4]
+
+# Create Students
+Student_1 = Student("Billy", "Ray")
+Student_2 = Student("Sally", "Sue")
+Student_3 = Student("Sarah", "Conely")
+# creates class list
+Students = [Student_1, Student_2, Student_3]
+
+# Create Faculty
+faculty_1 = Faculty(English, "Kim", "Kardashian")
+faculty_2 = Faculty(Spanish, "Bob", "Cortez")
+# creates Faculty list
+Staff = [faculty_1, faculty_2]
+```
+* The result was that the objects were created correctly: 
+![4](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_5_1.jpg)
+* Then, I used the classes to check out some books and see the behavior:
+```python
+faculty_2.check_out_book(book_1)
+Student_1.check_out_book(book_1)
+Student_1.check_out_book(book_2)
+Student_1.check_out_book(book_3)
+```
+* Notice that faculty_2 and Student_1 are both trying to check out book_1. This should prevent student 1 from obtaining the book since the faculty already has it. <br>Notice that we get a log of an error “book already checked out” 
+
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_5_3.jpg)
+#### We then see that student_1 was succecessful in getting book 2 and 3 and that Faculty 1 was able to get book_1. 
+
+* Then I tested the return functionality: 
+```python
+Student_1.return_book(book_2)
+```
+* After running this code could see that the book was successfully returned 
+![5](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab1/Josiah_screenshots/lab1_5_4.jpg)
+#### Student 1 no longer had book_2 but still had book_3
+
+
 ### References
 * 1. https://github.com/saria85/PythonProgramming-summer2017
 * 2. https://beautiful-soup-4.readthedocs.io/en/latest/
