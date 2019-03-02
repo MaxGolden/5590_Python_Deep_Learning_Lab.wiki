@@ -1,10 +1,10 @@
-# Welcome to Josiah Conely & Hongkun Jin LAB1 Wiki page
+# Welcome to Josiah Conely & Hongkun Jin LAB2 Wiki page
 
 Hongkun Jin / ClassID: 20 / TeamID: unknown <br>
 Josiah Conely / ClassID: 09 / TeamID: unknown 
 
 ---
-## Lab1 - The following assignment focus on to make one familiar with python basic topics
+## Lab2
 
 * Code Link: <br>
 [Lab1_Hongkun_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Lab1) <br>
