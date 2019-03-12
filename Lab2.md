@@ -7,10 +7,10 @@ Josiah Conely / ClassID: 09 / TeamID: unknown
 ## Lab2
 
 * Code Link: <br>
-[Lab2_Hongkun_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Lab1) <br>
-[Lab2_Josiah_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/lab-5) <br>
+[Lab2_Hongkun_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Lab2/Lab2_HongkunJin/Source) <br>
+[Lab2_Josiah_Code](https://gihon_Deep_Learning_Lab/tree/lab-5) <br>
 
-* YouTube Link: [LAB1_Video](https://youtu.be/vz-jhgpinnE)
+* YouTube Link: [LAB1_Video](h)
 
 
 ## Section 1. Lab question 1 and 4 - Hongkun Jin
