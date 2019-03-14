@@ -376,8 +376,70 @@ The result:
 ##### Finally, compare the r2 and rmse between model and the model with EDA. We can see the model with EDA( r2=0.5576 rmse=0.1321) is better than the model without EDA( r2=0.4804 rmse=0.1537)
 
 
-
 ## Section 2. Lab question 2 and 3 - Josiah Conely
+
+### Lab2 Part 2 <br>
+https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/Lab%202%20part%202.py
+
+#### 2. Choose any dataset of your choice. Apply K-means on the dataset and visualize the clusters using matplotlib or seaborn.
+
+For this, I used the used two columns of a database to find 
+
+* 2.a Report which K is the best using the elbow method. <br>This code creates a list of Distortion scores so that they can be displayed.<br>
+
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Capture%202.JPG)
+This list was used to generate this chart: From this chart it seems that the best K for Kmeans is 3:<br>
+
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Lab%202%20Part%202%20Elbow%20Chart.png)
+
+
+* 2.b Evaluate with silhouette score or other scores relevant for unsupervised approaches (before                          applying clustering clean the data set with the EDA learned in the class)
+
+To clean the data, I remove any row from the data base that contains an element that is more than three standard deviations outside the mean of the column<br>
+ 
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Capture%201.JPG)
+
+This Figure shows the data before it was cleaned:<br>
+ 
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Lab%202%20part%202%20precleaned%20data.png)
+
+After the outliers are removed: The difference is only a slight change <br>
+
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Lab%202%20part%202%20after%20cleaned%20data.png)
+
+### Lab 2 Part 3
+Code at :<br> https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/Lab%202%20Part%203.py
+
+#### 3. Write a program in which take an Input file, use the simple approach below to summarize a text file:
+
+Read the data from a file<br>
+Tokenize the text into words and apply lemmatization technique on each word.<br>
+1.	Open text file<br>
+2.	Create wtokens of words <br>
+3.	I then created a filter that only selects words that are not articles or punctuation <br>
+4.	I then lemmatize the words and convert to .lower <br>
+
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Lab%202%20part2%201.JPG)
+ 
+
+5.	Find all the trigrams for the words.<br>
+6.	Extract the top 10 of the most repeated trigrams based on their count.<br>
+a.	For this step I found that all the trigrams either occurred once or twice but never more<br>
+b.	Because there were more than 10 tri-grams that occurred twice, so I just picked the first 10 <br>
+7.	Go through the text in the file Find all the sentences with the most repeated tri-grams <br>
+
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Lab%202%20part%203%202.JPG)
+
+8.	Extract those sentences and concatenate <br>
+a.	For this I searched through all the sentences and tested if it contained all of the words in the top ten trigrams <br>
+ 
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/images/Lab%202%20part%203%203.JPG)
+
+9.	Print the concatenated result <br>
+
+The result was: <br> https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab2/Lab%202_Josiah/OutPut.txt
+
+
 
 ### References
 * 1. https://github.com/stratospark/food-101-keras
