@@ -1,6 +1,6 @@
 # Welcome to Josiah Conely & Hongkun Jin LAB2 Wiki page
 
-Hongkun Jin / ClassID: 20 / TeamID: unknown <br>
+Hongkun Jin / ClassID: 14 / TeamID: unknown <br>
 Josiah Conely / ClassID: 09 / TeamID: unknown 
 
 ---
