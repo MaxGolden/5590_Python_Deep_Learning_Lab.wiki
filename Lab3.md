@@ -159,15 +159,188 @@ LOSS <br>
 
 ### 2. Implement Logistic Regression on following dataset <br> https://www.kaggle.com/ronitf/heart-disease-uci <br>
 
-#### Preset:
+#### a. Normalize the data before feeding it to the model
+* Read dataset
+```python
+dataset = pd.read_csv("heart_q2.csv")
+```
+##### Data describe
+![1](des1)
+
+* Normalize dataset columns to 0.0-1.0
+```python
+dataset = dataset.astype('float32')
+dataset['age'] = dataset['age'] / max(dataset['age'])
+dataset['cp'] = dataset['cp'] / max(dataset['cp'])
+dataset['trestbps'] = dataset['trestbps'] / max(dataset['trestbps'])
+dataset['chol'] = dataset['chol'] / max(dataset['chol'])
+dataset['fbs'] = dataset['fbs'] / max(dataset['fbs'])
+dataset['restecg'] = dataset['restecg'] / max(dataset['restecg'])
+dataset['thalach'] = dataset['thalach'] / max(dataset['thalach'])
+dataset['exang'] = dataset['exang'] / max(dataset['exang'])
+dataset['oldpeak'] = dataset['oldpeak'] / max(dataset['oldpeak'])
+dataset['slope'] = dataset['slope'] / max(dataset['slope'])
+dataset['ca'] = dataset['ca'] / max(dataset['ca'])
+dataset['thal'] = dataset['thal'] / max(dataset['thal'])
+```
+##### Normalize all the data columns to 0-1.
+##### new data describe
+![2](des2)
+
+* Training and test data
+Code:
+```python
+all_data = dataset.drop(['target'], axis=1)
+all_target = dataset['target']
+X_train, X_test, Y_train, Y_test = train_test_split(all_data, all_target,
+                                                    test_size=0.30, random_state=87)
+```
+
+#### b. Show the Loss on TensorBoard
+* Model set
+```python
+np.random.seed(123)
+model = Sequential()  # create model
+model.add(Dense(20, input_dim=13, activation='relu'))  # hidden layer
+model.add(Dense(10, activation='relu'))  # hidden layer
+model.add(Dense(1, activation='sigmoid'))  # output layer
+epochs = 60
+learning_rate = 0.001
+decay_rate = learning_rate / epochs
+momentum = 0.8
+sgd = SGD(lr=learning_rate, momentum=momentum, decay=decay_rate, nesterov=False)
+model.compile(loss='binary_crossentropy', optimizer=sgd, metrics=["accuracy"])
+```
+* Tensorboard code
+
+Same as question 1, add the code:
+```python
+tensorboard = TensorBoard(log_dir='./q2_logs', histogram_freq=0,
+                          write_graph=True, write_images=False)
+
+hist = model.fit(X_train, Y_train,
+                 epochs=epochs,
+                 batch_size=2,
+                 validation_data=(X_test, Y_test))
+```
+
+##### Result:
+
+![3](q2-1)
+
+##### From the image above, the test data acc is around 0.78 after 40 epochs. And loss increase after 40 epochs also. So, the model training maybe overfitted when the epochs over 40.
+
+#### c. Change three hyperparameters and report how the accuracy changes
+
+* hyperparameters before:
+```
+learning_rate = 0.001
+decay_rate = learning_rate / epochs
+momentum = 0.8
+sgd = SGD(lr=learning_rate, momentum=momentum, decay=decay_rate, nesterov=False)
+optimizer=sgd
+```
+* change hyperparameters to:
+```
+learning_rate = 0.0005
+optimizer='adam'
+```
+* Result change:
+![4](sfgsd)
+
+We can see that the new model is slightly better than the former model.
+
+### 3. Implement the image classification with CNN model on any one of the following datasets <br>
+> https://www.kaggle.com/slothkong/10-monkey-species <br>
+> https://www.kaggle.com/prasunroy/natural-images <br>
+
+#### Preset
+
+* Dataset
+The dataset I used is `10-monkey-species`.
+
+* Paths and label
+```python
+# Set paths
+training_dir = Path('./q3/training/')
+val_dir = Path('./q3/validation/')
+labels = Path('./q3/monkey_labels.txt')
+# label info
+cols = ['Label', 'Latin_Name', 'Common_Name', 'Train_Images', 'Val_Images']
+labels_pd = pd.read_csv("./q3/monkey_labels.txt", names=cols, skiprows=1)
+```
+* Data generator
+Code:
+```python
+# Training generator
+train_datagen = ImageDataGenerator(rescale=1./255)
+train_generator = train_datagen.flow_from_directory(training_dir,
+                                                    target_size=(image_height, image_width),
+                                                    batch_size=batch_size,
+                                                    seed=seed,
+                                                    shuffle=True,
+                                                    class_mode='categorical')
+
+# Val generator
+test_datagen = ImageDataGenerator(rescale=1./255)
+test_generator = test_datagen.flow_from_directory(val_dir,
+                                                  target_size=(image_height, image_width),
+                                                  batch_size=batch_size,
+                                                  seed=seed,
+                                                  shuffle=False,
+                                                  class_mode='categorical')
+train_num = train_generator.samples
+val_num = test_generator.samples
+```
+
+##### I used the `ImageDataGenerator` to generate the training data and test data. Resize the data image to 150x150x3. Batch_size is 32.
+
+* Model creating
+Code:
+```python
+model = Sequential()
+model.add(Conv2D(32, (3, 3), input_shape=(150, 150, 3), padding='same', activation='relu'))
+model.add(Dropout(0.2))
+model.add(Conv2D(32, (3, 3), activation='relu', padding='same'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(Conv2D(64, (3, 3), padding='same', activation='relu'))
+model.add(Dropout(0.2))
+model.add(Conv2D(64, (3, 3), activation='relu', padding='same'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(Flatten())
+model.add(Dense(512, activation='relu'))
+model.add(Dropout(0.4))
+model.add(Dense(10, activation='softmax'))
+```
+##### CNN model layers.
+
+* Compile model
+```python
+epochs = 30
+model.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
+```
+
+* Fit the model
+```python
+hist = model.fit_generator(train_generator,
+                           steps_per_epoch=train_num // batch_size,
+                           validation_data=test_generator,
+                           validation_steps=val_num // batch_size,
+                           epochs=epochs,
+                           verbose=1,
+                           callbacks=[tensorboard])
+```
+
+* Result based on tensorboard:
+
+![1](q3asdaosdkoaskd)
+
+* END of Hongkun Jin lab section
+
+## Section 2. Lab question 4,5,6 - `Josiah Conely`
 
 
-
-
-
-
-
-
+* ------------
 
 
 ### References
