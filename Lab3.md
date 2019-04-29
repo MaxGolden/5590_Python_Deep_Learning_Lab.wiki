@@ -7,7 +7,7 @@ Josiah Conely / ClassID: 09 / TeamID: unknown
 ## Lab3
 
 * Code Link: <br>
-[Lab3_Hongkun_Code](ht_HongkunJin/Source) <br>
+[Lab3_Hongkun_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Lab3/Lab3_Hongkun/Documentation) <br>
 [Lab3_Josiah_Code](https:b%202_Josiah) <br>
 
 * YouTube Link:<br> [Hongkun_Video](httpXdgw) <br> [Josiah_Video](httpKmI5M)
