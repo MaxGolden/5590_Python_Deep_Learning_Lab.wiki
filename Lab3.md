@@ -34,7 +34,7 @@ This classic dataset contains the prices and other attributes (11 columns) of al
 
 * Dataset handling
 ##### Dataset info
-![1](asdasdasd)
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q1-1-dataset_info.png)
 
 Code:
 ```python
@@ -97,9 +97,9 @@ activation_function = 'linear'
 ```
 ##### The result:
 Training data loss and mae <br>
-![2](asdqweqwe)
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q1_train_tb.png)
 Test data loss and mae <br>
-![3](cvfgjd)
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q1_test_tb.png)
 
 #### b. Plot the loss and change the parameter <br>
 * Model 1:
@@ -149,11 +149,11 @@ plt.show()
 ```
 The result: <br>
 Mae: <br>
-![4](gewt)
+![4](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q1_mae.png)
 
 LOSS <br>
 
-![5](ryydfh)
+![5](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q1_loss.png)
 
 ##### We can see that the loss and mae in model 2 always lower than the model 1. So parameter set of model 2 are better and improve the performance.
 
@@ -165,7 +165,7 @@ LOSS <br>
 dataset = pd.read_csv("heart_q2.csv")
 ```
 ##### Data describe
-![1](des1)
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q2_describe1.png)
 
 * Normalize dataset columns to 0.0-1.0
 ```python
@@ -185,7 +185,7 @@ dataset['thal'] = dataset['thal'] / max(dataset['thal'])
 ```
 ##### Normalize all the data columns to 0-1.
 ##### new data describe
-![2](des2)
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q2_des2.png)
 
 * Training and test data
 Code:
@@ -226,7 +226,7 @@ hist = model.fit(X_train, Y_train,
 
 ##### Result:
 
-![3](q2-1)
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q2_val_loss.png)
 
 ##### From the image above, the test data acc is around 0.78 after 40 epochs. And loss increase after 40 epochs also. So, the model training maybe overfitted when the epochs over 40.
 
@@ -246,7 +246,7 @@ learning_rate = 0.0005
 optimizer='adam'
 ```
 * Result change:
-![4](sfgsd)
+![4](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q2_acc.png)
 
 We can see that the new model is slightly better than the former model.
 
@@ -333,7 +333,16 @@ hist = model.fit_generator(train_generator,
 
 * Result based on tensorboard:
 
-![1](q3asdaosdkoaskd)
+##### Training data acc and loss
+
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q3_train.png)
+
+##### Test data acc and loss
+
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Hongkun/Documentation/q3_test.png)
+
+##### From the training data, the acc is near to 1 and loss near to 0, which is good. But from the image of val_data acc and loss, after 11 epochs, the loss starts to increase and acc decrease. So, the model training is overfitted after 11 steps.
+
 
 * END of Hongkun Jin lab section
 
@@ -344,9 +353,11 @@ hist = model.fit_generator(train_generator,
 
 
 ### References
-* 1. https://github.com/stratospark/food-101-keras
-* 2. https://github.com/matterport/Mask_RCNN
-* 3. http://blog.stratospark.com/deep-learning-applied-food-classification-deep-learning-keras.html
+> 1. https://medium.com/the-theory-of-everything/understanding-activation-functions-in-neural-networks-9491262884e0
+> 2. https://towardsdatascience.com/lstm-by-example-using-tensorflow-feb0c1968537 
+> 3. https://medium.com/@erikhallstrm/hello-world-rnn-83cd7105b767 
+> 4. https://towardsdatascience.com/exploring-activation-functions-for-neural-networks-73498da59b02 
+> 5. https://medium.com/lingvo-masino/introduction-to-recurrent-neural-network-d77a3fe2c56c 
 
 ### Thank you
 ---
