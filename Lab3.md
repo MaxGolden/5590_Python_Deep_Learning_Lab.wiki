@@ -8,7 +8,7 @@ Josiah Conely / ClassID: 09 / TeamID: unknown
 
 * Code Link: <br>
 [Lab3_Hongkun_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Lab3/Lab3_Hongkun/Documentation) <br>
-[Lab3_Josiah_Code](https:b%202_Josiah) <br>
+[Lab3_Josiah_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Lab3/Lab3_Conely) <br>
 
 * YouTube Link:<br> [Hongkun_Video](https://youtu.be/7vH1rvwFdv0) <br> [Josiah_Video](httpKmI5M)
 
@@ -348,8 +348,94 @@ hist = model.fit_generator(train_generator,
 
 ## Section 2. Lab question 4,5,6 - `Josiah Conely`
 
+### 4. Implement the text classification with CNN model on the following movie reviews dataset <br>https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data.
 
-* ------------
+##### For this assignment, we were required to train a neural net to be able to predict a users sentiment, based on the text of their review.  The data given was in four columns, “sentence id”, “phrase id”, “phrase” and “Sentiment”. The first two columns were not useful for the analysis and were dropped. The real task was to predict the sentiment of user based on the text of their review. 
+
+* First I split the data into all_data and all_class, splitting the phrases and the sentiments.
+```python
+train_df = pd.read_csv('train.tsv', sep='\t', header=0)
+all_data = train_df.drop(['SentenceId', 'PhraseId', 'Sentiment'], axis=1)
+all_class = train_df['Sentiment']
+```
+* For both the CNN and LSTM models I needed to prepare the data for analysis by converting it into an integer representation that the neural-net could understand. First I cleaned the data: 
+```python
+all_data['Phrase'] = all_data['Phrase'].apply(lambda x:x.lower())
+all_data['Phrase'] = all_data['Phrase'].apply(lambda x: re.sub('[^a-zA-z0-9\s]','',x))
+
+```
+* Next I needed to tokenize and I decided on 2000 word options:
+
+```python
+max_features = 2000
+tokenizer = Tokenizer(num_words=max_features, split=' ')
+tokenizer.fit_on_texts(all_data['Phrase'].values)
+X = tokenizer.texts_to_sequences(all_data['Phrase'].values)
+X = pad_sequences(X)
+```
+* next I needed to encode the 1-hot vectors for the training classes:
+```python
+#encode classes
+labelencoder = LabelEncoder()
+integer_encoded =labelencoder.fit_transform(train_df['Sentiment'])
+y = to_categorical(integer_encoded)
+```
+* Now that the data was in the correct form, I could split it using 
+```python
+X_train, X_test, Y_train, Y_test = train_test_split(X, y, test_size=0.33, random_state=42)
+```
+
+* The CNN model used is as follows:
+```python
+embed_dim = 128
+#CNN model
+model_CNN = Sequential()
+model_CNN.add(Embedding(max_features, embed_dim, input_length=X.shape[1]))
+model_CNN.add(Dropout(0.2))
+model_CNN.add(Conv1D(64, 5, activation='relu'))
+model_CNN.add(MaxPooling1D(pool_size=4))
+model_CNN.add(Flatten())
+model_CNN.add(Dense(5, activation='softmax'))
+model_CNN.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
+```
+
+### 5. Implement the text classification with LSTM model on the following movie reviews dataset.<br>
+https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data
+
+* The LSTM model used was as follows: 
+```python
+#LSTM model
+model_LSTM = Sequential()
+model_LSTM.add(Embedding(max_features, embed_dim, input_length=X.shape[1]))
+model_LSTM.add(SpatialDropout1D(0.4))
+model_LSTM.add(LSTM(lstm_out, dropout=0.2, recurrent_dropout=0.2))
+model_LSTM.add(Dense(5, activation='softmax'))
+model_LSTM.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
+```
+
+### 6. Compare the results of CNN and LSTM models, for the text classification and describe, which model is best for the text classification based on your results. Tune the hyperparameters to attain good accuracy and show the results.
+
+* To train and test these two models, we ran the data through 25 epochs, however we ran into overfitting in about 4 epochs with the CNN model, and in about 5 or 6 with the LSTM model. 
+
+* As the charts below indicate, the training data was able to get all the way to 75% accuracy on the CNN and 72% accuracy on the LSTM.  However the validation data showed that The CNN model only achieved 60% accuracy before dropping off due to over fitting. The LSTM was able to do a bit better in validation with peek accuracy of 62%.
+
+#### CNN TensorBoard
+
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Conely/CNN_train.png)
+
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Conely/CNN_test_val.png)
+
+#### LSTM TensorBoard
+
+![1](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Conely/LSTM_train1.png)
+
+![2](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Lab3/Lab3_Conely/LSTM_test_val.png)
+
+#### Result:
+
+##### The results of both methods seem to be similar, ever the LSTM took roughly 16 times longer to train than the CNN model. The LSTM took roughly 50minutes to train, (LSTM: around 160 sec x 25 epochs) while the CNN took a little over 4 minutes. (CNN: around 10 sec x 25 epochs).
+
+##### This leads me to conclude that they are similar in their performance, however, one is clearly much faster to train. Therefore the CNN seems to be the better option for text based classification. 
 
 
 ### References
