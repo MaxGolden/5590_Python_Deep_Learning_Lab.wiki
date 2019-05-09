@@ -4,8 +4,10 @@ Hongkun Jin / ClassID: 14 / TeamID: 6 <br>
 Josiah Conely / ClassID: 09 / TeamID: 6 <br>
 
 ---
-## Project
+## 1. Dataset
 
+
+## 2. 
 
 ### References
 > 1. https://medium.com/the-theory-of-everything/understanding-activation-functions-in-neural-networks-9491262884e0
