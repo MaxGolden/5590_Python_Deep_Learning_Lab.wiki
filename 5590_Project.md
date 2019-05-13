@@ -294,11 +294,204 @@ Now we have the training dataset and test dataset, the next step will be models 
 
 ## 5. Machine Learning Methods
 
+In this section, we will build the machine learning methods based on the courses we learned from this class. And we also add more methods as comparisons. <br>
+And we only show the method and code in this part, the result table the screenshot will show in the 7th section - `performance comparison`. 
+
+
+### 5.1 Naive Bayes 
+From Sklearn to import `GaussianNB`, and fit training data in the model. <br>
+Code:
+```python
+start_time = time.time()
+from sklearn.naive_bayes import GaussianNB
+GNB = GaussianNB()
+model_GNB = GNB.fit(X_train, y_train)
+print("\n----------GNB----------")
+print('Accuracy of Naive Bayes GaussianNB on training set: {:.2f}'.format(GNB.score(X_train, y_train)))
+# Evaluate the model on testing part
+print('Accuracy of Naive Bayes GaussianNB on test set: {:.2f}'.format(GNB.score(X_new_bal, y_new_bal)))
+
+'Confusion Matrix'
+y_pred1 = GNB.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred1, classes=class_names,
+                      title='Confusion matrix, without normalization')
+plt.show()
+```
+
+We used Gaussian Naive Bayes from Sklearn to train the dataset and test the model on the balanced test dataset. The plot will show in section 7.
+
+### 5.2 SVM
+Same options as the Naive Bayes: <br>
+Code:
+```python
+start_time_svm = time.time()
+from sklearn.svm import SVC
+svm = SVC(kernel='rbf', gamma='scale')
+svm.fit(X_train, y_train)
+print("\n----------SVM----------")
+print('Accuracy of SVM classifier on training set: {:.2f}'.format(svm.score(X_train, y_train)))
+# test data set acc
+print('Accuracy of SVM classifier on test set: {:.2f}'.format(svm.score(X_new_bal, y_new_bal)))
+
+'Confusion Matrix'
+y_pred1 = svm.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred1, classes=class_names,
+                      title='Confusion matrix, without normalization')
+print("Time consuming of SVM is: ", time.time() - start_time_svm)
+plt.show()
+```
+
+The result will show in section 7.
+
+### 5.3 KNN
+
+Code:
+```python
+start_time_knn = time.time()
+from sklearn.neighbors import KNeighborsClassifier
+knn = KNeighborsClassifier(n_neighbors=2)
+knn.fit(X_train, y_train)
+print("\n----------KNN----------")
+print('Accuracy of KNN classifier on training set: {:.2f}'.format(knn.score(X_train, y_train)))
+# test data set acc
+print('Accuracy of KNN classifier on test set: {:.2f}'.format(knn.score(X_new_bal, y_new_bal)))
+'Confusion Matrix'
+y_pred_knn = knn.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred_knn, classes=class_names,
+                      title='KNN Confusion matrix')
+print("Time consuming of KNN is: ", time.time() - start_time_knn)
+plt.show()
+```
+
+### 5.4 Decision Tree
+
+```python
+start_time_DT = time.time()
+clf = tree.DecisionTreeClassifier()
+clf.fit(X_train, y_train)
+print("\n----------DT----------")
+print('Accuracy of DT classifier on training set: {:.2f}'.format(clf.score(X_train, y_train)))
+# test data set acc
+print('Accuracy of DT classifier on test set: {:.2f}'.format(clf.score(X_new_bal, y_new_bal)))
+'Confusion Matrix'
+y_pred_dt = clf.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred_dt, classes=class_names,
+                      title='DT Confusion matrix')
+print("Time consuming of DT is: ", time.time() - start_time_DT)
+plt.show()
+```
+### 5.5 Random Forest
+
+```python
+start_time_RF = time.time()
+from sklearn.ensemble import RandomForestClassifier
+rfc = RandomForestClassifier(n_estimators=10)
+rfc.fit(X_train, y_train)
+
+print("\n----------RF----------")
+print('Accuracy of RF classifier on training set: {:.2f}'.format(rfc.score(X_train, y_train)))
+# test data set acc
+print('Accuracy of RF classifier on test set: {:.2f}'.format(rfc.score(X_new_bal, y_new_bal)))
+'Confusion Matrix'
+y_pred_rf = rfc.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred_rf, classes=class_names,
+                      title='RF Confusion matrix')
+print("Time consuming of DT is: ", time.time() - start_time_RF)
+plt.show()
+```
+
+### 5.6 Extra Trees
+```python
+start_time_ET = time.time()
+from sklearn.ensemble import ExtraTreesClassifier
+etc = ExtraTreesClassifier(n_estimators=10)
+etc.fit(X_train, y_train)
+
+print("\n----------ET----------")
+print('Accuracy of ET classifier on training set: {:.2f}'.format(etc.score(X_train, y_train)))
+# test data set acc
+print('Accuracy of ET classifier on test set: {:.2f}'.format(etc.score(X_new_bal, y_new_bal)))
+'Confusion Matrix'
+y_pred_et = etc.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred_et, classes=class_names,
+                      title='Confusion matrix, without normalization')
+print("Time consuming of DT is: ", time.time() - start_time_ET)
+plt.show()
+```
+
+### 5.7 Logistic Regression
+
+```python
+start_time_LR = time.time()
+from sklearn.linear_model import LogisticRegression
+LR = LogisticRegression(solver='lbfgs')
+LR.fit(X_train, y_train)
+
+print("\n----------LR----------")
+print('Accuracy of LR classifier on training set: {:.2f}'.format(LR.score(X_train, y_train)))
+# test data set acc
+print('Accuracy of LR classifier on test set: {:.2f}'.format(LR.score(X_new_bal, y_new_bal)))
+'Confusion Matrix'
+y_pred_LR = LR.predict(X_new_bal)
+# Plot non-normalized confusion matrix
+plot_confusion_matrix(y_new_bal, y_pred_LR, classes=class_names,
+                      title='Confusion matrix, without normalization')
+print("Time consuming of DT is: ", time.time() - start_time_LR)
+plt.show()
+```
+
 ## 6. Deep Learning Methods
 
-## 7. Performance Comparison
+### 6.1 Keras Sequential
 
-## 8. Conclusion
+In this part, based on the dataset, we used the Keras Sequential to build a neural network for training the dataset. <br>
+
+Code:
+```python
+start_time_DL = time.time()
+epochs = 15
+batch_size = 64
+model = Sequential()  # create model
+model.add(Dense(20, input_dim=17, activation='relu'))
+model.add(Dropout(0.2))
+model.add(Dense(10, activation='relu'))
+model.add(Dropout(0.2))
+model.add(Dense(1, activation='sigmoid'))  # output layer
+
+model.compile(loss='binary_crossentropy', optimizer="adam", metrics=["accuracy"])
+
+hist = model.fit(X_train, y_train,
+                 epochs=epochs,
+                 batch_size=batch_size,
+                 validation_data=(X_new_bal, y_new_bal))
+
+print("Time consuming of Keras is: ", time.time() - start_time_DL)
+```
+## 7. Performance Comparison and Conclusion
+
+* The confusion Matrix Screenshots:
+![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/cm1.png)
+![4](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/cm2.png)
+
+
+* Then, we put all the results, even confusion matrix, from models above into a table for comparison. <br>
+
+The table: <br>
+![5](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/table1.png)
+
+##### Based on the table, we can see that the Keras model (Deep Learning) has the best performance. However, it takes too much time to build the model - 161.947 seconds. And the Naive Bayes just performed a little bit lower than the Keras, but it's time-consuming is only 0.370 seconds. So, we would like to take Naive Bayes as the real best model for Credit Card Fraud Detector. 
+
+* ROC curve
+
+![6](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/table1.png)
+
+From the ROC curve, we can see the Keras performed the best, but like what we mentioned above, it's time-consuming is too huge. That's why we take Naive Bayes as the best model here.
 
 
 ### References
