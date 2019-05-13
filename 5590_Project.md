@@ -489,7 +489,7 @@ The table: <br>
 
 * ROC curve
 
-![6](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/table1.png)
+![6](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/roc.png)
 
 From the ROC curve, we can see the Keras performed the best, but like what we mentioned above, it's time-consuming is too huge. That's why we take Naive Bayes as the best model here.
 
