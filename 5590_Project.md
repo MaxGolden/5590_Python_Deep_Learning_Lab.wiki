@@ -159,7 +159,7 @@ From the results above, there are 30 columns in the dataset, and we are not sure
 
 * `Time` Column
 Code:
-````
+```python
 f, (time_1, time_2) = plt.subplots(2, 1, sharex=True, figsize=(12, 8))
 time_1.scatter(all_data.Time[all_data.Class == 1], all_data.Amount[all_data.Class == 1])
 time_1.set_title('Fraud')
