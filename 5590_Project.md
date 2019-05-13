@@ -2,6 +2,11 @@
 
 Hongkun Jin / ClassID: 14 / TeamID: 6 <br>
 Josiah Conely / ClassID: 09 / TeamID: 6 <br>
+---
+## Project
+
+* Code Link: <br>
+[Project_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Project/Max_v) <br>
 
 ---
 ## 1. Motivation
