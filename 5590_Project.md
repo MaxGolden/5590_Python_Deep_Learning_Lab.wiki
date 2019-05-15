@@ -9,20 +9,19 @@ Josiah Conely / ClassID: 09 / TeamID: 6 <br>
 [Project_Code](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/tree/master/Project/Max_v) <br>
 
 ---
-## 1. Motivation
-
-* It is important that credit card companies are able to recognize fraudulent credit card transactions so that customers are not charged for items that they did not purchase.
-
-* We hope to be able to apply multiple methodologies from this class to find the best model for detecting credit card fraud. 
-
-
-## 2. Project Idea
+## 1. Introduction / Objective
 
 * Based on the dataset from Kaggle, we will use the tools of machine learning and deep learning to train a model for detecting credit card fraud.
 
 * We will then show the results of the various methodologies side by side to learn more about why each model was either strong or weak.
 
 * Given that the Data fields in the data set are obscured for anonymity, we will have to rely entirely on our analysis to identify the features that predict fraud. With the exception of time, amount and class, all other data is essentially labeled only by its column number.
+
+## 2. Motivation
+
+* It is important that credit card companies are able to recognize fraudulent credit card transactions so that customers are not charged for items that they did not purchase.
+
+* We hope to be able to apply multiple methodologies from this class to find the best model for detecting credit card fraud. 
 
 ## 3. System architecture and Technical Stack
 
@@ -297,13 +296,14 @@ class_names = np.array(['Fraud', 'Normal'])
 ```
 Now we have the training dataset and test dataset, the next step will be models building and testing. 😃 
 
-## 5. Machine Learning Methods
+## 5. Overall architecture
+### 5.1 Machine Learning Methods
 
 In this section, we will build the machine learning methods based on the courses we learned from this class. And we also add more methods as comparisons. <br>
 And we only show the method and code in this part, the result table the screenshot will show in the 7th section - `performance comparison`. 
 
 
-### 5.1 Naive Bayes 
+#### 1) Naive Bayes 
 From Sklearn to import `GaussianNB`, and fit training data in the model. <br>
 Code:
 ```python
@@ -326,7 +326,7 @@ plt.show()
 
 We used Gaussian Naive Bayes from Sklearn to train the dataset and test the model on the balanced test dataset. The plot will show in section 7.
 
-### 5.2 SVM
+#### 2) SVM
 Same options as the Naive Bayes: <br>
 Code:
 ```python
@@ -350,7 +350,7 @@ plt.show()
 
 The result will show in section 7.
 
-### 5.3 KNN
+#### 3) KNN
 
 Code:
 ```python
@@ -371,7 +371,7 @@ print("Time consuming of KNN is: ", time.time() - start_time_knn)
 plt.show()
 ```
 
-### 5.4 Decision Tree
+#### 4) Decision Tree
 
 ```python
 start_time_DT = time.time()
@@ -389,7 +389,7 @@ plot_confusion_matrix(y_new_bal, y_pred_dt, classes=class_names,
 print("Time consuming of DT is: ", time.time() - start_time_DT)
 plt.show()
 ```
-### 5.5 Random Forest
+#### 5) Random Forest
 
 ```python
 start_time_RF = time.time()
@@ -410,7 +410,7 @@ print("Time consuming of DT is: ", time.time() - start_time_RF)
 plt.show()
 ```
 
-### 5.6 Extra Trees
+#### 6) Extra Trees
 ```python
 start_time_ET = time.time()
 from sklearn.ensemble import ExtraTreesClassifier
@@ -430,7 +430,7 @@ print("Time consuming of DT is: ", time.time() - start_time_ET)
 plt.show()
 ```
 
-### 5.7 Logistic Regression
+#### 7) Logistic Regression
 
 ```python
 start_time_LR = time.time()
@@ -451,9 +451,9 @@ print("Time consuming of DT is: ", time.time() - start_time_LR)
 plt.show()
 ```
 
-## 6. Deep Learning Methods
+### 6.1 Deep Learning Methods
 
-### 6.1 Keras Sequential
+#### 1) Keras Sequential
 
 In this part, based on the dataset, we used the Keras Sequential to build a neural network for training the dataset. <br>
 
@@ -478,7 +478,7 @@ hist = model.fit(X_train, y_train,
 
 print("Time consuming of Keras is: ", time.time() - start_time_DL)
 ```
-## 7. Performance Comparison and Conclusion
+## 7. Evaluation and Results
 
 * The confusion Matrix Screenshots:
 ![3](https://github.com/MaxGolden/5590_Python_Deep_Learning_Lab/blob/master/Project/Documentation/cm1.png)
@@ -498,6 +498,13 @@ The table: <br>
 
 From the ROC curve, we can see the Keras performed the best, but like what we mentioned above, it's time-consuming is too huge. That's why we take Naive Bayes as the best model here.
 
+## 8. Challenges faced
+
+The dataset from Kaggle is totally unbalanced, and we have to generate a balanced dataset for testing the model. That was a real challenge for us. So, we split the fraud and normal data. And choose random 70 percent of them as the training dataset. Then, the rest of the fraud data size was only 148. So, we selected random 148 data from the rest of normal data, and combine them together as our test dataset. Because of the training dataset is not balanced, the performance for detecting normal in test dataset is pretty good for each model. Of course, it is more important to have better performance in detecting fraud dataset.
+
+## 9. Future work
+
+In the future, the model parameter should be optimal and may get more accurate results for the fraud detector.
 
 ### References
 > 1. https://medium.com/the-theory-of-everything/understanding-activation-functions-in-neural-networks-9491262884e0
